@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Raj | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1b;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    background: #0c1428;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: radial-gradient(circle at top, #172b50, #080d1b 65%);
+}
+
+/* Profile Photo Styling */
+.profile-pic {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 4px solid #60a5fa;
+    box-shadow: 0 0 30px rgba(96, 165, 250, 0.35);
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.profile-pic:hover {
+    transform: scale(1.04);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 70px);
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #60a5fa;
+}
+
+.hero h3 {
+    font-size: 24px;
+    color: #a5b4fc;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(90deg, #2563eb, #9333ea);
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #2563eb55;
+}
+
+/* LeetCode Secondary Button */
+.btn-leetcode {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: #111c33;
+    border: 1.5px solid #ffa116;
+    border-radius: 30px;
+    color: #ffa116;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-leetcode:hover {
+    background: #ffa116;
+    color: #080d1b;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255, 161, 22, 0.3);
+}
+
+section {
+    padding: 80px 9%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: #60a5fa;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: #cbd5e1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #111c33;
+    padding: 30px;
+    border: 1px solid #263858;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #60a5fa;
+}
+
+.card h3 {
+    color: #60a5fa;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+/* LeetCode Profile Showcase Card */
+.profile-card {
+    max-width: 680px;
+    margin: auto;
+    background: #111c33;
+    border: 1px solid #263858;
+    border-radius: 20px;
+    padding: 38px 30px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.profile-card:hover {
+    border-color: #ffa116;
+    transform: translateY(-6px);
+}
+
+.profile-card h3 {
+    color: #ffa116;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.profile-card p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.lc-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.lc-stat-box {
+    background: #0c1428;
+    border: 1px solid #263858;
+    border-radius: 12px;
+    padding: 15px 10px;
+}
+
+.lc-stat-box .num {
+    font-size: 22px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.lc-stat-box .label {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.easy { color: #00b8a3; }
+.med { color: #ffc01e; }
+.hard { color: #ff375f; }
+.total { color: #60a5fa; }
+
+.aim {
+    text-align: center;
+    background: linear-gradient(120deg, #111c33, #171536);
+    border-radius: 20px;
+    padding: 45px 25px;
+    line-height: 2;
+}
+
+.aim h3 {
+    color: #60a5fa;
+    font-size: 26px;
+}
+
+footer {
+    background: #0c1428;
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+footer a {
+    color: #ffa116;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width: 650px) {
+    nav {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Piyush Raj.</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#coding">LeetCode</a>
+        <a href="#aim">Aim</a>
+    </div>
+</nav>
+
+<div class="hero" id="home">
+<img src="piyush.jpeg" onerror="this.onerror=null; this.src='piyush.jpg';" alt="Piyush Raj" class="profile-pic">
+
+    <h3>Hello, Welcome to my Portfolio</h3>
+    <h1>I'm <span>Piyush Raj</span></h1>
+    <h3>Future Software Developer</h3>
+
+    <p>
+        I am a Computer Science Engineering student
+        passionate about technology, programming,
+        problem solving and building amazing projects.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#about" class="btn">Explore My Portfolio</a>
+        <a href="https://leetcode.com/u/piyush_rao2611/" target="_blank" rel="noopener noreferrer" class="btn-leetcode">
+            LeetCode (@piyush_rao2611) ↗
+        </a>
+    </div>
+</div>
+
+<section id="about">
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <div class="about">
+        Hello! My name is Piyush Raj. I am currently
+        pursuing B.Tech in Computer Science and
+        Engineering at GL Bajaj Institute of Technology
+        and Management.
+
+        <br><br>
+
+        I am a first-year engineering student who loves
+        learning programming, exploring new technologies
+        and improving my technical skills.
+
+        My goal is to become a successful software
+        developer and build a strong career in the IT industry.
+    </div>
+</section>
+
+<section id="education">
+    <h2 class="heading">My <span>Education</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>College</h3>
+            <p>GL Bajaj Institute of Technology and Management</p>
+        </div>
+
+        <div class="card">
+            <h3>Degree</h3>
+            <p>Bachelor of Technology (B.Tech)</p>
+        </div>
+
+        <div class="card">
+            <h3>Branch</h3>
+            <p>Computer Science and Engineering (CSE)</p>
+        </div>
+
+        <div class="card">
+            <h3>Academic Year</h3>
+            <p>1st Year Engineering Student</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="heading">My <span>Skills & Learning</span></h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>C / C++</h3>
+            <p>Learning programming fundamentals and problem solving.</p>
+        </div>
+
+        <div class="card">
+            <h3>DSA</h3>
+            <p>Building my data structures and algorithms foundation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Exploring HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="card">
+            <h3>Problem Solving</h3>
+            <p>Improving logical thinking through coding practice.</p>
+        </div>
+    </div>
+</section>
+
+<section id="coding">
+    <h2 class="heading">Coding <span>Profile</span></h2>
+
+    <div class="profile-card">
+        <h3>LeetCode — @piyush_rao2611</h3>
+        <p>
+            Practicing Data Structures & Algorithms in C++ with 48 submissions
+            and a balanced mix of Easy, Medium, and Hard problems solved.
+        </p>
+
+        <div class="lc-stats">
+            <div class="lc-stat-box">
+                <span class="num total">16</span>
+                <span class="label">Total Solved</span>
+            </div>
+            <div class="lc-stat-box">
+                <span class="num easy">6</span>
+                <span class="label">Easy</span>
+            </div>
+            <div class="lc-stat-box">
+                <span class="num med">7</span>
+                <span class="label">Medium</span>
+            </div>
+            <div class="lc-stat-box">
+                <span class="num hard">3</span>
+                <span class="label">Hard</span>
+            </div>
+        </div>
+
+        <a href="https://leetcode.com/u/piyush_rao2611/" target="_blank" rel="noopener noreferrer" class="btn-leetcode">
+            Visit My LeetCode Profile ↗
+        </a>
+    </div>
+</section>
+
+<section id="aim">
+    <h2 class="heading">My Career <span>Goal</span></h2>
+
+    <div class="aim">
+        <h3>Dream Big. Work Hard. Achieve More.</h3>
+
+        <p>
+            My aim is to become a highly skilled
+            Software Engineer with strong knowledge
+            of DSA, C++, development and real-world projects.
+        </p>
+
+        <br>
+
+        <h3>Target Placement: ₹24+ LPA</h3>
+
+        <p>
+            I am committed to continuous learning,
+            building projects, solving coding problems
+            and preparing for top software placement opportunities.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Piyush Raj | Personal Portfolio</p>
+    <p>
+        Designed with passion and ambition • 
+        <a href="https://leetcode.com/u/piyush_rao2611/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+    </p>
+</footer>
+
+</body>
+</html>
